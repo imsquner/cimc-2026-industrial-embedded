@@ -5,4 +5,4 @@
 - Elm-Chan FatFs 保留原始通知和许可条款，见 `firmware/app/Library/Third_Party/fat_fs/src/` 的源文件。
 - 赛题、官方模板及器件文档见 [官方赛项资料](https://www.siemenscup-cimc.org.cn/Project/PorjectResourceDetail?id=18) 或原发布方。
 
-此仓库未为参赛团队原创资料设置统一的再授权许可证。
+团队原创内容的授权范围见 [仓库许可与署名说明](../LICENSE.md)。

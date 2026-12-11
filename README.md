@@ -127,10 +127,18 @@ PDF 均逐页带有半透明水印「老夫不懂爱」。
 
 **作者**　高子明、李梦琪、杨子骞（按姓氏首字母排序，排名不分先后）
 
+三位队员对本项目同等贡献。
+
 **整理人**　高子明
 
 ## 资料来源与许可
 
 比赛与赛题见 [组委会赛项页面](https://www.siemenscup-cimc.org.cn/Project/PorjectResourceDetail?id=18)。2025 年作品另见 [CIMC 2025 仓库](https://github.com/imsquner/CIMC)。
 
-仓库用于展示与归档。第三方代码适用源文件中各自的许可和版权声明，见 [第三方说明](docs/THIRD_PARTY.md)。
+本仓库用于展示 2026 年 CIMC 参赛成果。团队原创内容由相应权利人保留权利。商业使用须事先取得权利人书面授权。获准转载、改编或再分发时，请注明作者高子明、李梦琪、杨子骞，并附原仓库链接。第三方代码及素材按各自原许可使用。
+
+- 团队原创文档和展示图片采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode)。
+- 团队原创固件采用 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)，再分发时请随附 [固件署名通知](firmware/NOTICE)。
+- PCB/EDA 源文件的转载、再分发及打板生产授权见 [许可范围](LICENSE.md)，第三方材料见 [第三方说明](docs/THIRD_PARTY.md)。
+
+上述标准许可已授予的权利及署名义务，以各自正式条款为准。
