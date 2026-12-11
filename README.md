@@ -19,13 +19,13 @@
 
 ## 演示与联调
 
-| RS485 心跳与收发 | 阈值告警 |
-| --- | --- |
-| [![RS485 心跳画面](docs/images/serial.jpg)](docs/images/serial.jpg) | [![阈值告警画面](docs/images/threshold-alarm.png)](docs/images/threshold-alarm.png) |
+<a href="docs/images/power-supply-load-test.png"><img src="docs/images/power-supply-load-test.png" alt="供电板测试。左上 18 V 满载，右上 24 V 满载，左下 36 V 满载，右下 24 V 空载" width="560"></a>
 
-[自动上报截图](docs/images/automatic-reporting.png) · [升级请求截图](docs/images/upgrade-request.png) · [与上位机交互截图](docs/images/rs485-commands.png) · [完整答辩 PDF](docs/pdf/presentation.pdf)
+**供电板测试实拍** · 左上 18 V 满载，右上 24 V 满载，左下 36 V 满载，右下 24 V 空载。[答辩 PDF 第 8 页](docs/pdf/presentation.pdf#page=8)
 
-截图来自比赛期间的答辩材料。供电与温度采样测试见答辩第 8 页，拟合校准见第 15 页，RS485、告警及固件联调见第 16–18 页。
+[RS485 心跳与收发](docs/images/serial.jpg) · [阈值告警](docs/images/threshold-alarm.png) · [自动上报](docs/images/automatic-reporting.png) · [升级请求](docs/images/upgrade-request.png) · [上位机交互](docs/images/rs485-commands.png)
+
+PT100 温度拟合校准见答辩第 15 页，RS485、告警及固件联调见第 16–18 页。[完整答辩 PDF](docs/pdf/presentation.pdf)
 
 ## 功能
 
@@ -55,6 +55,10 @@ flowchart LR
 比赛答辩还记录了多通道采集、空闲/主动上报/睡眠等工作状态及 Bootloader 与 App 的联调过程。软硬件细节以原始工程及下方资料为准。
 
 ## 硬件
+
+<a href="docs/images/pt100-sampling-pcb-layout.png"><img src="docs/images/pt100-sampling-pcb-layout.png" alt="PT100 温度采样板 PCB 布局，含传感器输入和 SPI 排针" width="460"></a>
+
+**PT100 温度采样板 PCB 布局** · [硬件设计说明第 22 页，图 1-18](docs/pdf/hardware-design.pdf#page=22)
 
 | 板卡 | 用途 | 文件 |
 | --- | --- | --- |
