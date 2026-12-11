@@ -78,6 +78,28 @@ flowchart LR
 
 [嘉立创 EDA 6 月 7 日工程](hardware/eda/cimc-2026-06-07.epro2) · [板级图纸、BOM 和网表 PDF](docs/pdf/board-design-package.pdf)
 
+### 三块 PCB 的顶层与底层
+
+下图为 **2026 年 6 月 6 日同版嘉立创 EDA 导出**。点击可查看原尺寸。上表链接到 6 月 7 日版图纸。
+
+**供电电源板**
+
+| 顶层（正面） | 底层（反面） |
+| --- | --- |
+| [![供电电源板顶层](hardware/boards/power/pcb-2026-06-06-top.png)](hardware/boards/power/pcb-2026-06-06-top.png) | [![供电电源板底层](hardware/boards/power/pcb-2026-06-06-bottom.png)](hardware/boards/power/pcb-2026-06-06-bottom.png) |
+
+**PT100 温度采样板**
+
+| 顶层（正面） | 底层（反面） |
+| --- | --- |
+| [![PT100 温度采样板顶层](hardware/boards/pt100/pcb-2026-06-06-top.png)](hardware/boards/pt100/pcb-2026-06-06-top.png) | [![PT100 温度采样板底层](hardware/boards/pt100/pcb-2026-06-06-bottom.png)](hardware/boards/pt100/pcb-2026-06-06-bottom.png) |
+
+**精密电阻模拟测试板**
+
+| 顶层（正面） | 底层（反面） |
+| --- | --- |
+| [![精密电阻模拟测试板顶层](hardware/boards/resistance-simulator/pcb-2026-06-06-top.png)](hardware/boards/resistance-simulator/pcb-2026-06-06-top.png) | [![精密电阻模拟测试板底层](hardware/boards/resistance-simulator/pcb-2026-06-06-bottom.png)](hardware/boards/resistance-simulator/pcb-2026-06-06-bottom.png) |
+
 ## 固件与构建
 
 在 Keil MDK-ARM 中分别打开 [Bootloader 工程](firmware/bootloader/project/CIMC_first_2026580972.uvprojx) 和 [App 工程](firmware/app/project/CIMC_first_2026580972.uvprojx)。两个工程均配置为 `GD32F470VE`、`GigaDevice.GD32F4xx_DFP 3.0.0`、`ARMCC 5.06 update 5`。[构建说明](docs/BUILD.md)
