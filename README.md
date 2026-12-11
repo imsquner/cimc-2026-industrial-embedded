@@ -25,6 +25,12 @@
 
 **三板实物与测试记录** · [答辩 PDF 第 8 页](docs/pdf/presentation.pdf#page=8)
 
+<p align="center">
+  <a href="docs/images/preliminary-auto-evaluation.png"><img src="docs/images/preliminary-auto-evaluation.png" alt="CIMC 2026 初赛自动评测界面，队伍 2026580972，显示评测进度和串口日志" width="850"></a>
+</p>
+
+**初赛自动评测实录** · 上位机显示 27/37 的评测进度和串口收发日志。
+
 [RS485 心跳与收发](docs/images/serial.jpg) · [阈值告警](docs/images/threshold-alarm.png) · [自动上报](docs/images/automatic-reporting.png) · [升级请求](docs/images/upgrade-request.png) · [上位机交互](docs/images/rs485-commands.png)
 
 PT100 温度拟合校准见答辩第 15 页，RS485、告警及固件联调见第 16–18 页。[完整答辩 PDF](docs/pdf/presentation.pdf)
