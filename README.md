@@ -11,6 +11,10 @@
 ![主控](https://img.shields.io/badge/MCU-GD32F470VE-284A64)
 ![工具链](https://img.shields.io/badge/Keil-ARMCC%205.06-495C6B)
 
+[![Stars](https://img.shields.io/github/stars/imsquner/cimc-2026-industrial-embedded?style=flat)](https://github.com/imsquner/cimc-2026-industrial-embedded/stargazers)
+[![Forks](https://img.shields.io/github/forks/imsquner/cimc-2026-industrial-embedded?style=flat)](https://github.com/imsquner/cimc-2026-industrial-embedded/forks)
+[![Issues](https://img.shields.io/github/issues/imsquner/cimc-2026-industrial-embedded?style=flat)](https://github.com/imsquner/cimc-2026-industrial-embedded/issues)
+
 </div>
 
 系统面向工业测温场景。电源板为采样链路提供 5 V，PT100 采样板完成恒流激励、放大、滤波与模数转换。GD32F470 读取采样结果，进行温度换算、阈值判断、记录和 RS485 上报。精密电阻模拟板通过拨码切换等效阻值，便于开展多点校验。
@@ -118,6 +122,12 @@ PDF 均逐页带有半透明水印「老夫不懂爱」。
 | [板级图纸与清单](docs/pdf/board-design-package.pdf) | 三板原理图、PCB、BOM 和网表 |
 | [竞赛结果与测试记录](docs/pdf/competition-evidence.pdf) | 初赛一等奖和主要测试证据索引 |
 | [App 代码阅读版](docs/pdf/app-code.pdf) · [Bootloader 代码阅读版](docs/pdf/bootloader-code.pdf) | 业务代码、驱动和 Keil 工程定义 |
+
+## 作者与整理
+
+**作者**　高子明、李梦琪、杨子骞（按姓氏首字母排序，排名不分先后）
+
+**整理人**　高子明
 
 ## 资料来源与许可
 
