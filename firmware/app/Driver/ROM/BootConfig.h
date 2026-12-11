@@ -1,0 +1,20 @@
+#ifndef __BOOT_CONFIG_H__
+#define __BOOT_CONFIG_H__
+
+#include <stdint.h>
+
+#define BOOTLOADER_START    0x08000000
+#define APP_START_ADDR      0x08008000
+#define DOWNLOAD_START      0x08040000
+
+#define SECTOR_BOOTLOADER   CTL_SECTOR_NUMBER_0
+#define SECTOR_APP_0        CTL_SECTOR_NUMBER_2
+#define SECTOR_APP_1        CTL_SECTOR_NUMBER_3
+#define SECTOR_APP_2        CTL_SECTOR_NUMBER_4
+#define SECTOR_APP_3        CTL_SECTOR_NUMBER_5
+#define SECTOR_DOWNLOAD     CTL_SECTOR_NUMBER_6
+
+#define APP_SECTOR_COUNT    4
+#define BOOT_MAGIC          0x5AA5C33C
+
+#endif

@@ -1,0 +1,90 @@
+<div align="center">
+
+# CIMC 2026 · 工业嵌入式温度采集与监测系统
+
+**GD32F470 · PT100 三板测温 · RS485 上报 · Bootloader 升级**
+
+![竞赛](https://img.shields.io/badge/CIMC-2026-1D7182)
+![奖项](https://img.shields.io/badge/初赛-一等奖-C48B34)
+![主控](https://img.shields.io/badge/MCU-GD32F470VE-284A64)
+![工具链](https://img.shields.io/badge/Keil-ARMCC%205.06-495C6B)
+
+</div>
+
+![系统全景，展示供电板、PT100 采样板、精密电阻模拟板、GD32F470 与上位机](docs/images/system-overview.jpg)
+
+系统面向工业测温场景。电源板为采样链路提供 5 V，PT100 采样板完成恒流激励、放大、滤波与模数转换。GD32F470 读取采样结果，进行温度换算、阈值判断、记录和 RS485 上报。精密电阻模拟板通过拨码切换等效阻值，便于开展多点校验。
+
+2026 年 CIMC「西门子杯」中国智能制造挑战赛 · 工业嵌入式系统开发（试） · 初赛一等奖 · 武汉理工大学 · 队伍 `2026580972`。[竞赛与测试记录](docs/pdf/competition-evidence.pdf)
+
+## 演示与联调
+
+| RS485 心跳与收发 | 阈值告警 |
+| --- | --- |
+| [![RS485 心跳画面](docs/images/serial.jpg)](docs/images/serial.jpg) | [![阈值告警画面](docs/images/threshold-alarm.png)](docs/images/threshold-alarm.png) |
+
+[自动上报截图](docs/images/automatic-reporting.png) · [升级请求截图](docs/images/upgrade-request.png) · [与上位机交互截图](docs/images/rs485-commands.png) · [完整答辩 PDF](docs/pdf/presentation.pdf)
+
+截图来自比赛期间的答辩材料。供电与温度采样测试见答辩第 8 页，拟合校准见第 15 页，RS485、告警及固件联调见第 16–18 页。
+
+## 功能
+
+| 功能 | 实现 |
+| --- | --- |
+| 工业直流供电 | 宽压降压板输出 5 V，电源设计和负载测试记录见硬件及答辩资料 |
+| PT100 采样 | 三线制接口、恒流激励、INA333 放大、RC 滤波、GD30AD3344，经 SPI 接入主控 |
+| 温度标定 | 精密电阻模拟板提供等效阻值，支持多点拟合，固件通过查表换算温度 |
+| 设备通信 | RS485 心跳、参数配置、数据上报和告警查询 |
+| 存储 | 采样记录、告警日志与设备参数管理 |
+| 固件升级 | App 与 Bootloader 分区，使用参赛工程的升级接收和校验流程 |
+
+## 系统架构
+
+```mermaid
+flowchart LR
+    R["PT100 探头"] --> A["PT100 采样板"]
+    T["精密电阻模拟板"] -. 台架校验 .-> A
+    D["外部直流电源"] --> P["降压电源板"]
+    P == 5 V ==> A
+    A -->|SPI| M["GD32F470"]
+    M <-->|RS485| H["上位机"]
+    M --> C["温度换算 · 告警 · 日志"]
+    M --> B["Bootloader / App"]
+```
+
+比赛答辩还记录了多通道采集、空闲/主动上报/睡眠等工作状态及 Bootloader 与 App 的联调过程。软硬件细节以原始工程及下方资料为准。
+
+## 硬件
+
+| 板卡 | 用途 | 文件 |
+| --- | --- | --- |
+| 供电电源板 | 工业直流输入降压 | [原理图](hardware/boards/power/schematic.png) · [PCB](hardware/boards/power/pcb.png) · [BOM](hardware/boards/power/bom.txt) |
+| PT100 温度采样板 | 激励、调理和 ADC | [原理图](hardware/boards/pt100/schematic.png) · [PCB](hardware/boards/pt100/pcb.png) · [BOM](hardware/boards/pt100/bom.txt) |
+| 精密电阻模拟板 | 用精密电阻模拟不同温度点 | [原理图](hardware/boards/resistance-simulator/schematic.png) · [PCB](hardware/boards/resistance-simulator/pcb.png) · [BOM](hardware/boards/resistance-simulator/bom.txt) |
+
+[嘉立创 EDA 6 月 7 日工程](hardware/eda/cimc-2026-06-07.epro2) · [板级图纸、BOM 和网表 PDF](docs/pdf/board-design-package.pdf)
+
+## 固件与构建
+
+在 Keil MDK-ARM 中分别打开 [Bootloader 工程](firmware/bootloader/project/CIMC_first_2026580972.uvprojx) 和 [App 工程](firmware/app/project/CIMC_first_2026580972.uvprojx)。两个工程均配置为 `GD32F470VE`、`GigaDevice.GD32F4xx_DFP 3.0.0`、`ARMCC 5.06 update 5`。[构建说明](docs/BUILD.md)
+
+发布前静态检查了两个工程中 92 项文件引用。比赛期的构建产物保存在 [固件归档](firmware/artifacts/README.md)，本次归档未重新编译或实机烧录。
+
+## PDF 资料
+
+PDF 均逐页带有半透明水印「老夫不懂爱」。
+
+| 文档 | 内容 |
+| --- | --- |
+| [系统中心图](docs/pdf/system-overview.pdf) | 实物、供电路径与数据流 |
+| [竞赛答辩](docs/pdf/presentation.pdf) · [讲解稿](docs/pdf/presentation-notes.pdf) | 设计、调试与讲解记录 |
+| [硬件系统设计说明](docs/pdf/hardware-design.pdf) | 电源、采样和精密电阻模拟设计 |
+| [板级图纸与清单](docs/pdf/board-design-package.pdf) | 三板原理图、PCB、BOM 和网表 |
+| [竞赛结果与测试记录](docs/pdf/competition-evidence.pdf) | 初赛一等奖和主要测试证据索引 |
+| [App 代码阅读版](docs/pdf/app-code.pdf) · [Bootloader 代码阅读版](docs/pdf/bootloader-code.pdf) | 业务代码、驱动和 Keil 工程定义 |
+
+## 资料来源与许可
+
+比赛与赛题见 [组委会赛项页面](https://www.siemenscup-cimc.org.cn/Project/PorjectResourceDetail?id=18)。2025 年作品另见 [CIMC 2025 仓库](https://github.com/imsquner/CIMC)。
+
+仓库用于展示与归档。第三方代码适用源文件中各自的许可和版权声明，见 [第三方说明](docs/THIRD_PARTY.md)。
