@@ -19,9 +19,11 @@
 
 ## 演示与联调
 
-<a href="docs/images/power-supply-load-test.png"><img src="docs/images/power-supply-load-test.png" alt="供电板测试。左上 18 V 满载，右上 24 V 满载，左下 36 V 满载，右下 24 V 空载" width="560"></a>
+<p align="center">
+  <a href="docs/images/presentation-page-08.png"><img src="docs/images/presentation-page-08.png" alt="答辩第 8 页：三块参赛实物板、供电测试和精密电阻模拟测试" width="850"></a>
+</p>
 
-**供电板测试实拍** · 左上 18 V 满载，右上 24 V 满载，左下 36 V 满载，右下 24 V 空载。[答辩 PDF 第 8 页](docs/pdf/presentation.pdf#page=8)
+**三板实物与测试记录** · [答辩 PDF 第 8 页](docs/pdf/presentation.pdf#page=8)
 
 [RS485 心跳与收发](docs/images/serial.jpg) · [阈值告警](docs/images/threshold-alarm.png) · [自动上报](docs/images/automatic-reporting.png) · [升级请求](docs/images/upgrade-request.png) · [上位机交互](docs/images/rs485-commands.png)
 
@@ -56,9 +58,11 @@ flowchart LR
 
 ## 硬件
 
-<a href="docs/images/pt100-sampling-pcb-layout.png"><img src="docs/images/pt100-sampling-pcb-layout.png" alt="PT100 温度采样板 PCB 布局，含传感器输入和 SPI 排针" width="460"></a>
+<p align="center">
+  <a href="docs/images/hardware-design-page-22.png"><img src="docs/images/hardware-design-page-22.png" alt="硬件设计第 22 页：PT100 温度采样板 PCB 和布局说明" width="540"></a>
+</p>
 
-**PT100 温度采样板 PCB 布局** · [硬件设计说明第 22 页，图 1-18](docs/pdf/hardware-design.pdf#page=22)
+**PT100 温度采样板 PCB 与布局说明** · [硬件设计说明第 22 页](docs/pdf/hardware-design.pdf#page=22)
 
 | 板卡 | 用途 | 文件 |
 | --- | --- | --- |
