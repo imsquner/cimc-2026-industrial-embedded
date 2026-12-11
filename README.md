@@ -4,14 +4,14 @@
 
 **GD32F470 · PT100 三板测温 · RS485 上报 · Bootloader 升级**
 
+![工业嵌入式温度采集与监测系统主展示图，展示三块板、GD32F470 主控及 RS485 上位机](docs/images/system-overview.png)
+
 ![竞赛](https://img.shields.io/badge/CIMC-2026-1D7182)
 ![奖项](https://img.shields.io/badge/初赛-一等奖-C48B34)
 ![主控](https://img.shields.io/badge/MCU-GD32F470VE-284A64)
 ![工具链](https://img.shields.io/badge/Keil-ARMCC%205.06-495C6B)
 
 </div>
-
-![系统全景，展示供电板、PT100 采样板、精密电阻模拟板、GD32F470 与上位机](docs/images/system-overview.jpg)
 
 系统面向工业测温场景。电源板为采样链路提供 5 V，PT100 采样板完成恒流激励、放大、滤波与模数转换。GD32F470 读取采样结果，进行温度换算、阈值判断、记录和 RS485 上报。精密电阻模拟板通过拨码切换等效阻值，便于开展多点校验。
 
@@ -112,7 +112,7 @@ PDF 均逐页带有半透明水印「老夫不懂爱」。
 
 | 文档 | 内容 |
 | --- | --- |
-| [系统中心图](docs/pdf/system-overview.pdf) | 实物、供电路径与数据流 |
+| [系统中心图](docs/pdf/system-overview.pdf) | 三板功能、供电路径与数据流示意 |
 | [竞赛答辩](docs/pdf/presentation.pdf) · [讲解稿](docs/pdf/presentation-notes.pdf) | 设计、调试与讲解记录 |
 | [硬件系统设计说明](docs/pdf/hardware-design.pdf) | 电源、采样和精密电阻模拟设计 |
 | [板级图纸与清单](docs/pdf/board-design-package.pdf) | 三板原理图、PCB、BOM 和网表 |
