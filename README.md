@@ -52,6 +52,12 @@ PT100 温度拟合校准见答辩第 15 页，RS485、告警及固件联调见�
 
 ## 系统架构
 
+[![PT100 三板采样、四点校准、RS485 通信与固件升级](docs/images/cimc-method.png)](docs/images/cimc-method.png)
+
+[查看 PDF](docs/images/cimc-method.pdf) · [答辩第 15 页校准记录](docs/pdf/presentation.pdf#page=15)
+
+图 c 为 AI 辅助绘制的三板示意图，实际布线和元件位置见下方硬件资料。图 d 用 CH2 的四组 ADC 读数与参考阻值重新拟合，未独立验证测温精度。
+
 ```mermaid
 flowchart LR
     R["PT100 探头"] --> A["PT100 采样板"]
